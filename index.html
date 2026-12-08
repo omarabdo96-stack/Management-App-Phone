@@ -369,6 +369,97 @@
     /* compact icon + word buttons */
     .tbtn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 12px; font-size: 12px; font-weight: 800; cursor: pointer; transition: all .15s; white-space: nowrap; font-family: var(--font-en); border: 1px solid transparent; }
     .tbtn svg { width: 16px; height: 16px; }
+    /* ===== v1_35: PHONE LAYOUT (<= 640px) ===== */
+    @media (max-width: 640px) {
+      html, body { overflow-x: hidden; }
+      body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+      #fullscreenBtn { display: none !important; }
+      #toastContainer { left: 8px !important; right: 8px; bottom: calc(82px + env(safe-area-inset-bottom)) !important; width: auto !important; max-width: none !important; }
+
+      /* header: compact, not sticky */
+      header.sticky { position: relative; }
+      .hdr-row { gap: 8px !important; padding: 8px 10px !important; }
+      .hdr-row > div:first-child { display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 6px 8px; width: 100%; align-items: center; }
+      .hdr-row > div:first-child > div:first-child { width: 40px !important; height: 40px !important; border-radius: 12px; }
+      #headerTeacherName { font-size: 16px !important; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+      .hdr-row > div:first-child > div:nth-child(2) .flex { flex-wrap: nowrap; }
+      .hdr-row > div:first-child > div:nth-child(2) > div:nth-child(2) { gap: 6px; margin-top: 2px; }
+      #headerSubjectBadge { display: none; }
+      .grp-big { grid-column: 1 / -1; width: 100%; margin: 0 !important; box-shadow: 2px 2px 0 #1f4fd8; padding: 3px 5px 3px 9px; }
+      .grp-big-sel { flex: 1 1 auto; min-width: 0; max-width: none; font-size: 15px; padding: 6px 4px; }
+      .grade-tabs { width: 100%; padding: 4px; border-radius: 14px; }
+      .grade-tab { flex: 1 1 0; justify-content: center; padding: 8px 6px; font-size: 14px; }
+      .grade-tab svg { width: 17px; height: 17px; }
+      .hdr-row > div:nth-child(3) { flex-direction: row !important; flex-wrap: wrap; justify-content: center; align-items: center !important; gap: 5px !important; }
+      .hdr-row > div:nth-child(3) > div { display: contents; }
+      .hbtn { padding: 5px 7px; font-size: 11px; gap: 3px; border-radius: 10px; }
+      .hbtn > span[id$="Badge"], .hbtn .rounded-full { padding: 0 5px !important; font-size: 10px !important; }
+      .hbtn svg { width: 14px !important; height: 14px !important; }
+      #bkMenu { right: auto !important; left: 50% !important; transform: translateX(-50%); }
+
+      /* main tabs = bottom bar */
+      #majorTabsNav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid !important; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 3px; padding: 5px 5px calc(5px + env(safe-area-inset-bottom)); margin: 0; overflow: visible; cursor: default;
+        background: #0b1226; border-top: 3px solid #1f4fd8; box-shadow: 0 -4px 14px rgba(2,6,23,.25); }
+      #majorTabsNav::-webkit-scrollbar { display: none; }
+      #majorTabsNav .major-tab { min-width: 0; flex-direction: column; justify-content: center; gap: 3px; padding: 6px 2px 5px; border-radius: 12px; animation: none; box-shadow: none; border-color: transparent; background: transparent; }
+      #majorTabsNav .major-tab:hover { transform: none; box-shadow: none; }
+      #majorTabsNav .major-tab .mt-text { display: none; }
+      #majorTabsNav .major-tab .mt-icon { width: 34px; height: 30px; border-radius: 10px; font-size: 15px; }
+      #majorTabsNav .major-tab .mt-icon svg { width: 18px; height: 18px; }
+      #majorTabsNav .major-tab::after { content: attr(data-short); font-family: var(--font-en); font-size: 10.5px; font-weight: 800; color: #cbd5e1; line-height: 1; white-space: nowrap; }
+      #majorTabsNav .major-tab.is-active { background: #1f4fd8; border-color: #93c5fd; box-shadow: none; }
+      #majorTabsNav .major-tab.is-active::after { color: #fff; }
+      #majorTabsNav .major-tab.is-active .mt-icon { transform: none; box-shadow: none; }
+      /* the empty dark strip left in the header */
+      header > div[style*="linear-gradient(180deg"] { padding: 0 !important; border: 0 !important; height: 0; }
+
+      /* workspace */
+      main { padding: 10px 8px 14px !important; }
+      main section.space-y-5 > * + * { margin-top: 12px; }
+      main .p-4, main .sm\:p-5, main .p-5, main .p-6 { padding: 12px !important; }
+      main .min-w-\[240px\] { min-width: 0 !important; }
+      main select { max-width: 100%; }
+      #subTabsBar { margin-bottom: 10px; }
+      #subTabsInner { display: flex; width: 100%; }
+      #subTabsInner > * { flex: 1 1 auto; justify-content: center; }
+
+      /* weekly table -> one card per student */
+      .wk-head { display: none !important; }
+      .wk-body { display: block; }
+      .wk-body > tr.wk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 10px 12px; border-top: 2px solid #e2e8f0; }
+      .wk-body > tr.wk-row:first-child { border-top: 0; }
+      .wk-body > tr.wk-row > td { padding: 0 !important; display: block; }
+      .wk-body > tr.wk-row > td.wk-id { flex: 0 0 auto; }
+      .wk-body > tr.wk-row > td.wk-name { flex: 1 1 0; min-width: 0; }
+      .wk-body > tr.wk-row > td.wk-name > div:first-child { font-size: 15px; line-height: 1.25; }
+      .wk-body .wk-phones { display: none !important; }
+      .wk-body > tr.wk-row > td.wk-att { flex: 1 1 100%; }
+      .wk-body > tr.wk-row > td.wk-att > div { display: flex; width: 100%; }
+      .wk-body > tr.wk-row > td.wk-att button { flex: 1 1 0; padding: 8px 4px; font-size: 13px; }
+      .wk-body > tr.wk-row > td.wk-g { flex: 1 1 26%; min-width: 0; display: flex; align-items: center; gap: 4px; }
+      .wk-body > tr.wk-row > td.wk-g::before { content: attr(data-l); font-family: var(--font-en); font-weight: 900; font-size: 12px; color: #475569; }
+      .wk-body > tr.wk-row > td.wk-g input { width: 100% !important; min-width: 0; padding: 8px 2px !important; font-size: 15px !important; }
+      .wk-body > tr.wk-row > td.wk-tot { flex: 0 0 auto; }
+      .wk-body > tr.wk-row > td.wk-notes { flex: 0 0 auto; }
+      .wk-body > tr.wk-row > td.wk-rep { flex: 1 1 0; }
+      .wk-body > tr.wk-row > td.wk-rep > div { justify-content: flex-end !important; }
+      .wk-body > tr.wk-row > td.wk-rep button, .wk-body > tr.wk-row > td.wk-notes button { white-space: nowrap; }
+      #sessionComponentsToolbar { gap: 6px !important; padding: 6px !important; }
+      #sessionComponentsToolbar > * { padding: 4px 8px !important; }
+      .wk-body > tr[id^="notesDrawer-"]:not(.hidden) { display: block; }
+      .wk-body > tr[id^="notesDrawer-"] > td { display: block; }
+      .wk-body > tr:not(.wk-row):not([id^="notesDrawer-"]) { display: block; }
+      .wk-body > tr:not(.wk-row):not([id^="notesDrawer-"]) > td { display: block; }
+
+      /* Today board cards: buttons under the text */
+      #tdBody > div > div.flex.items-start { flex-direction: column; gap: 8px; }
+      #tdBody > div > div.flex.items-start > div:last-child { flex-shrink: 1; }
+      #waPreviewScrollContainer { padding: 8px !important; }
+      /* modals: use the whole screen width */
+      .fixed.inset-0.flex.items-center.justify-center { padding: 8px !important; align-items: flex-start; }
+      .fixed.inset-0.flex.items-center.justify-center > div { max-height: calc(100dvh - 16px) !important; overflow: auto; border-radius: 18px; padding: 14px !important; }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
@@ -502,7 +593,7 @@
     <!-- Navigation Tabs Bar (MAJOR style) -->
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6" style="background: linear-gradient(180deg, #0B1226 0%, #101B3A 100%); border-top: 1px solid rgba(148,163,184,0.08);">
       <nav id="majorTabsNav" class="nav-tabs-bar">
-        <button type="button" data-tab="weekly" class="major-tab" onclick="majorTabClick(event, 'weekly')">
+        <button type="button" data-tab="weekly" data-short="Weekly" class="major-tab" onclick="majorTabClick(event, 'weekly')">
           <span class="mt-icon i-blue">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
           </span>
@@ -511,7 +602,7 @@
             <span class="mt-title">المتابعة الأسبوعية</span>
           </span>
         </button>
-        <button type="button" data-tab="chapter" class="major-tab" onclick="majorTabClick(event, 'chapter')">
+        <button type="button" data-tab="chapter" data-short="Reports" class="major-tab" onclick="majorTabClick(event, 'chapter')">
           <span class="mt-icon i-purple">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
           </span>
@@ -520,7 +611,7 @@
             <span class="mt-title">التقارير ولوحة الشرف</span>
           </span>
         </button>
-        <button type="button" data-tab="students" class="major-tab" onclick="majorTabClick(event, 'students')">
+        <button type="button" data-tab="students" data-short="Students" class="major-tab" onclick="majorTabClick(event, 'students')">
           <span class="mt-icon i-emerald">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
           </span>
@@ -529,7 +620,7 @@
             <span class="mt-title">الطلاب والـ IDs <span id="tabStudentCountBadge" class="inline-flex px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-500/25 text-emerald-300 font-num align-middle">0</span></span>
           </span>
         </button>
-        <button type="button" data-tab="broadcast" class="major-tab" onclick="majorTabClick(event, 'broadcast')">
+        <button type="button" data-tab="broadcast" data-short="WhatsApp" class="major-tab" onclick="majorTabClick(event, 'broadcast')">
           <span class="mt-icon i-indigo">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4-.8L3 20l1.3-3.9C3.5 14.9 3 13.5 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
           </span>
@@ -538,7 +629,7 @@
             <span class="mt-title">رسائل واتساب (Open-WA)</span>
           </span>
         </button>
-        <button type="button" data-tab="bookings" class="major-tab" onclick="majorTabClick(event, 'bookings')">
+        <button type="button" data-tab="bookings" data-short="Bookings" class="major-tab" onclick="majorTabClick(event, 'bookings')">
           <span class="mt-icon i-rose">✅</span>
           <span class="mt-text">
             <span class="mt-label">Major 5</span>
@@ -660,10 +751,10 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr id="weeklyTableHeadRow" class="bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">
+              <tr id="weeklyTableHeadRow" class="wk-head bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">
               </tr>
             </thead>
-            <tbody id="weeklyTableBody" class="divide-y divide-slate-100 text-sm">
+            <tbody id="weeklyTableBody" class="wk-body divide-y divide-slate-100 text-sm">
             </tbody>
           </table>
         </div>
@@ -1095,25 +1186,25 @@
 
         <div class="border-t border-slate-100 pt-4 space-y-3">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-sm font-extrabold text-slate-900">المستلمين</span>
+            <span class="text-sm font-extrabold text-slate-900">👥 Recipients</span>
             <span id="bcRecipientsSummary" class="text-[11px] text-slate-500 font-bold"></span>
             <div class="flex-1"></div>
             <input id="bcSearch" type="text" oninput="renderBcRecipients()" placeholder="Search name / ID" class="min-w-[170px] px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
             <select id="bcGroupFilter" onchange="renderBcRecipients()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 cursor-pointer font-num"></select>
             <select id="bcIdFilter" onchange="renderBcRecipients()" class="hidden bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 cursor-pointer">
-              <option value="unsent">لسه ماعرفوش الـ ID</option>
-              <option value="sent">اتبعتلهم الـ ID</option>
-              <option value="all">الكل</option>
+              <option value="unsent">⏳ Not sent</option>
+              <option value="sent">✅ Sent</option>
+              <option value="all">All</option>
             </select>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 text-xs font-extrabold">
-                  <th class="py-2.5 px-3 rounded-l-xl">الاسم</th>
+                  <th class="py-2.5 px-3 rounded-l-xl">Name</th>
                   <th class="py-2.5 px-3">ID</th>
-                  <th id="bcSentTh" class="py-2.5 px-3 text-center hidden">اتبعت؟</th>
-                  <th class="py-2.5 px-3 text-center rounded-r-xl">واتساب</th>
+                  <th id="bcSentTh" class="py-2.5 px-3 text-center hidden">Sent</th>
+                  <th class="py-2.5 px-3 text-center rounded-r-xl">WhatsApp</th>
                 </tr>
               </thead>
               <tbody id="bcRecipientsBody" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -2881,6 +2972,7 @@
         btn.classList.add('tap-pulse');
       }
       switchMainTab(lastSubTab[tab] || tab);
+      if (window.innerWidth <= 640) { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); } }
     }
 
     /* Drag-to-scroll (mouse) + wheel-to-scroll for the main tabs slider */
@@ -3087,19 +3179,19 @@
         const notesCount = (rec.chips ? rec.chips.length : 0) + (rec.customNote && rec.customNote.trim() ? 1 : 0);
 
         return `
-          <tr class="hover:bg-slate-50/90 transition ${isAbsent ? 'bg-rose-50/30' : ''}">
-            <td class="py-3 px-3 font-num font-extrabold text-blue-700">
+          <tr class="wk-row hover:bg-slate-50/90 transition ${isAbsent ? 'bg-rose-50/30' : ''}">
+            <td class="wk-id py-3 px-3 font-num font-extrabold text-blue-700">
               <span class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200/80 text-xs">${escapeHtml(std.id)}</span>
             </td>
-            <td class="py-3 px-3">
+            <td class="wk-name py-3 px-3">
               <div class="font-extrabold text-slate-900 text-sm">${escapeHtml(std.name)}</div>
-              <div class="flex items-center gap-2 text-[11px] text-slate-400 font-num mt-0.5">
+              <div class="wk-phones flex items-center gap-2 text-[11px] text-slate-400 font-num mt-0.5">
                 <span title="رقم ولي الأمر">👨‍👩‍👦 ${escapeHtml(cleanPhoneDisplay(std.parentPhone) || '—')}</span>
                 <span>•</span>
                 <span title="رقم الطالب">📱 ${escapeHtml(cleanPhoneDisplay(std.studentPhone) || '—')}</span>
               </div>
             </td>
-            <td class="py-3 px-3 text-center">
+            <td class="wk-att py-3 px-3 text-center">
               <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80 gap-0.5">
                 <button onclick="setStudentAttendance('${std.uid}', 'present')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer ${rec.attendance === 'present' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:bg-white'}">حاضر</button>
                 <button onclick="setStudentAttendance('${std.uid}', 'late')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer ${rec.attendance === 'late' ? 'bg-amber-500 text-white shadow-xs' : 'text-slate-600 hover:bg-white'}">متأخر</button>
@@ -3107,7 +3199,7 @@
               </div>
             </td>
             ${activeSes.qEnabled ? `
-              <td class="py-3 px-2 text-center">
+              <td class="wk-g py-3 px-2 text-center" data-l="Q">
                 <input type="number" step="0.5" min="0" max="${activeSes.qMax}"
                   data-grade-col="q" data-row-idx="${rowIdx}"
                   value="${rec.q !== null && rec.q !== undefined ? rec.q : ''}"
@@ -3119,7 +3211,7 @@
               </td>
             ` : ''}
             ${activeSes.hEnabled ? `
-              <td class="py-3 px-2 text-center">
+              <td class="wk-g py-3 px-2 text-center" data-l="H">
                 <input type="number" step="0.5" min="0" max="${activeSes.hMax}"
                   data-grade-col="h" data-row-idx="${rowIdx}"
                   value="${rec.h !== null && rec.h !== undefined ? rec.h : ''}"
@@ -3131,7 +3223,7 @@
               </td>
             ` : ''}
             ${activeSes.pEnabled ? `
-              <td class="py-3 px-2 text-center">
+              <td class="wk-g py-3 px-2 text-center" data-l="P">
                 <input type="number" step="0.5" min="0" max="${activeSes.pMax}"
                   data-grade-col="p" data-row-idx="${rowIdx}"
                   value="${rec.p !== null && rec.p !== undefined ? rec.p : ''}"
@@ -3142,16 +3234,16 @@
                 />
               </td>
             ` : ''}
-            <td id="weeklyTotalCell-${std.uid}" class="py-3 px-3 text-center">
+            <td id="weeklyTotalCell-${std.uid}" class="wk-tot py-3 px-3 text-center">
               ${renderWeeklyTotalBadgeHTML(stats)}
             </td>
-            <td class="py-3 px-3 text-center">
+            <td class="wk-notes py-3 px-3 text-center">
               <button onclick="toggleStudentNotesRow('${std.uid}')" class="px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${notesCount > 0 ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'}">
                 <span>📝 الملاحظات</span>
                 ${notesCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-amber-500 text-white font-num text-[11px]">${notesCount}</span>` : ''}
               </button>
             </td>
-            <td class="py-3 px-3 text-center">
+            <td class="wk-rep py-3 px-3 text-center">
               <div class="flex items-center justify-center gap-1.5">
                 <button onclick="openWaPreviewModal('${std.uid}')" title="معاينة ونسخ صورة التقرير" class="p-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200/80 transition cursor-pointer">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -3948,6 +4040,14 @@
 
       document.getElementById('waCardPreviewInner').innerHTML = buildWhatsAppCardHTML(std, activeSes);
       document.getElementById('waPreviewModal').classList.remove('hidden');
+      (function fitWaPreview() { // v1_35: shrink the 540px card to fit a phone screen
+        const inner = document.getElementById('waCardPreviewInner'), box = document.getElementById('waPreviewScrollContainer');
+        if (!inner || !box) return;
+        inner.style.zoom = '';
+        if (window.innerWidth > 640) return;
+        const cs = getComputedStyle(box), avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        if (avail > 0 && avail < 540) inner.style.zoom = String(avail / 540);
+      })();
 
       document.getElementById('modalCopyImgOnlyBtn').onclick = () => copyCardImageOnly(std, activeSes);
       document.getElementById('modalSendParentBtn').onclick = () => openWhatsAppChatOnly(std.uid, 'parent');
@@ -4366,7 +4466,8 @@
       const needed = table.getBoundingClientRect().width;
       box.style.width = '';
       const cs = getComputedStyle(card), avail = view.clientWidth - (parseFloat(cs.borderLeftWidth) || 0) - (parseFloat(cs.borderRightWidth) || 0) - 2;
-      if (needed > avail) { const z = Math.max(0.2, avail / needed); box.style.zoom = String(z); box.style.width = (needed) + 'px'; }
+      if (window.innerWidth <= 640) box.style.overflowX = 'auto';
+      if (needed > avail) { const z = Math.max(window.innerWidth <= 640 ? 0.62 : 0.2, avail / needed); box.style.zoom = String(z); box.style.width = (needed) + 'px'; }
     }
     window.addEventListener('resize', () => { clearTimeout(window.__fitT); window.__fitT = setTimeout(fitChapterTableToScreen, 120); });
     window.addEventListener('afterprint', () => setTimeout(fitChapterTableToScreen, 50));
@@ -8016,7 +8117,7 @@
       const stds = getActiveGradeStudents();
       const withCode = stds.filter(s => getPlatformCode(s)).length;
       const last = appState.meta && appState.meta.paCodesAt;
-      el.innerHTML = `🔑 Platform codes: <b class="font-num">${withCode}</b> / <b class="font-num">${stds.length}</b>${withCode < stds.length ? ` <span class="text-amber-700" title="الطالب اللي لسه مش على المنصة: اضغط Physics Arena الأول وبعدين Import codes">• الباقي: Physics Arena ثم Import codes</span>` : ''}${last ? ` <span class="text-violet-500 font-num">• ${new Date(Number(last)).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>` : ''}`;
+      el.innerHTML = `🔑 <b class="font-num">${withCode}</b> / <b class="font-num">${stds.length}</b>`;
     }
 
     async function bcImportPlatformCodes(silent) {
@@ -8357,8 +8458,8 @@ ${styles}
 
       const unsentTotal = appState.students.filter(s => (grpFilter === 'all' || s.groupId === grpFilter) && !s.idSent).length;
       document.getElementById('bcRecipientsSummary').textContent = bcMode === 'id'
-        ? `المعروض: ${list.length} • لسه ماعرفوش الـ ID في النطاق: ${unsentTotal}`
-        : `المعروض: ${list.length} طالب`;
+        ? `👥 ${list.length} • ⏳ ${unsentTotal}`
+        : `👥 ${list.length}`;
 
       const tbody = document.getElementById('bcRecipientsBody');
       if (!list.length) {
@@ -8377,7 +8478,7 @@ ${styles}
             </td>
             <td class="py-2.5 px-3 font-num text-xs">
               <div class="font-black text-blue-700">${escapeHtml(s.id)}</div>
-              ${getPlatformCode(s) ? `<div class="text-[10px] font-bold text-violet-600" dir="ltr">🔑 ${escapeHtml(getPlatformCode(s))}</div>` : `<div class="text-[10px] font-bold text-amber-600">بدون كود منصة</div>`}
+              ${getPlatformCode(s) ? `<div class="text-[10px] font-bold text-violet-600" dir="ltr">🔑 ${escapeHtml(getPlatformCode(s))}</div>` : `<div class="text-[10px] font-bold text-amber-600">🔑 —</div>`}
             </td>
             ${bcMode === 'id' ? `
               <td class="py-2.5 px-3 text-center">
@@ -8388,9 +8489,9 @@ ${styles}
               <div class="inline-flex items-center gap-1.5">
                 <button onclick="openBcCardModal('${s.uid}')" title="عرض الكارت" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 cursor-pointer transition">👁️</button>
                 <button onclick="sendBroadcastWhatsApp('${s.uid}', 'parent')" ${hasPar ? '' : 'disabled'}
-                  class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition ${hasPar ? 'bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shadow-xs' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">ولي الأمر</button>
+                  class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition ${hasPar ? 'bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shadow-xs' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">👨‍👩‍👦 Parent</button>
                 <button onclick="sendBroadcastWhatsApp('${s.uid}', 'student')" ${hasStd ? '' : 'disabled'}
-                  class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition ${hasStd ? 'bg-blue-600 hover:bg-blue-700 text-white cursor-pointer shadow-xs' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">الطالب</button>
+                  class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition ${hasStd ? 'bg-blue-600 hover:bg-blue-700 text-white cursor-pointer shadow-xs' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">🎓 Student</button>
               </div>
             </td>
           </tr>
